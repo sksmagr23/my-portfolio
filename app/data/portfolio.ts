@@ -71,12 +71,12 @@ export interface SocialLinkItem {
 }
 
 export const workspaceTabs: WorkspaceTab[] = [
-  { id: 'about', fileName: 'about.md', prefix: 'MD' },
-  { id: 'projects', fileName: 'projects.md', prefix: 'MD' },
-  { id: 'experience', fileName: 'experience.md', prefix: 'MD' },
-  { id: 'achievements', fileName: 'achievements.md', prefix: 'MD' },
-  { id: 'leadership', fileName: 'leadership.md', prefix: 'MD' },
-  { id: 'contact', fileName: 'contact.md', prefix: 'MD' },
+  { id: 'about', fileName: 'about', prefix: 'MD' },
+  { id: 'projects', fileName: 'projects', prefix: 'MD' },
+  { id: 'experience', fileName: 'experience', prefix: 'MD' },
+  { id: 'achievements', fileName: 'achievements', prefix: 'MD' },
+  { id: 'leadership', fileName: 'leadership', prefix: 'MD' },
+  { id: 'contact', fileName: 'contact', prefix: 'MD' },
 ];
 
 export const personalInfo = {
@@ -94,8 +94,8 @@ export const personalInfo = {
   intro:
     'Final-year student at IIT (BHU) Varanasi building scalable backend systems, full-stack web applications, and agentic AI workflows. Passionate about distributed systems, open source, and shipping reliable software.',
   availability: {
-    status: 'Open to Work',
-    detail: 'Backend · AI · FDE · DevOps',
+    status: 'Currently Exploring',
+    detail: 'DevOps & Infrastructure',
   },
   avatar: '/avatar.jpg',
   resumeUrl: '/Saksham_Agrawal_Resume.pdf',
@@ -168,9 +168,9 @@ export const educationData = [
 ];
 
 export const currentlyExploring = [
+  'DevOps & Infrastructure',
   'Backend engineering',
   'Distributed systems',
-  'Scalable architectures',
   'AI agents & agentic workflows',
   'Open-source development',
 ];

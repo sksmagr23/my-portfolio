@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Space_Grotesk } from 'next/font/google';
+import { Inter, Space_Grotesk, Silkscreen } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from './components/ide/theme-context';
 
@@ -14,6 +14,13 @@ const spaceGrotesk = Space_Grotesk({
 const inter = Inter({
   subsets: ['latin'],
   variable: '--font-inter',
+  display: 'swap',
+});
+
+const silkscreen = Silkscreen({
+  subsets: ['latin'],
+  weight: ['400', '700'],
+  variable: '--font-pixel',
   display: 'swap',
 });
 
@@ -96,7 +103,7 @@ export default function RootLayout({
       lang="en"
       data-theme="blue"
       suppressHydrationWarning
-      className={`${spaceGrotesk.variable} ${inter.variable} dark`}
+      className={`${spaceGrotesk.variable} ${inter.variable} ${silkscreen.variable} dark`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />

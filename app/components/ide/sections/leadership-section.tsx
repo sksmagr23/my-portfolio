@@ -3,14 +3,12 @@
 import React from 'react';
 import { leadershipData } from '@/app/data/portfolio';
 import { SpotlightCard } from '../spotlight-card';
+import { PixelSectionHeader } from '../pixel-ui';
 
 export function LeadershipSection() {
   return (
     <div className="space-y-4">
-      <h2 className="text-base font-bold text-theme-accent flex items-center gap-2">
-        <span className="text-theme-accent">#</span>
-        <span>Leadership &amp; Positions of Responsibility</span>
-      </h2>
+      <PixelSectionHeader title="Leadership & Positions of Responsibility" heatLevel={4} />
 
       <div className="space-y-3.5">
         {leadershipData.map((item, idx) => (
@@ -33,7 +31,7 @@ export function LeadershipSection() {
                   </div>
                 </div>
 
-                <span className="px-2.5 py-1 rounded-[4px] bg-theme-surfaceChip border border-theme-border text-[11px] font-medium text-theme-textMuted self-start shrink-0">
+                <span className="px-2.5 py-1 rounded-[2px] bg-theme-surfaceChip border border-theme-border text-[10px] font-pixel text-theme-textMuted self-start shrink-0">
                   {item.duration}
                 </span>
               </div>

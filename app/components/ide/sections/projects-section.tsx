@@ -8,6 +8,7 @@ import { ProjectPreview } from '../project-preview';
 import { ActionButton, ActionLink } from '../button';
 import { SpotlightCard } from '../spotlight-card';
 import { SkillMiniIcon } from '../icons';
+import { PixelSectionHeader } from '../pixel-ui';
 
 const XL_MEDIA_QUERY = '(min-width: 1280px)';
 
@@ -103,7 +104,7 @@ export function ProjectCard({
             {project.techStack.map((tech) => (
               <span
                 key={tech}
-                className="tech-pill inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[4px] border border-theme-border text-[12px] text-theme-textMuted"
+                className="tech-pill inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[2px] border border-theme-border text-[12px] text-theme-textMuted"
               >
                 <SkillMiniIcon name={tech} className="w-3.5 h-3.5" />
                 <span>{tech}</span>
@@ -166,7 +167,13 @@ export function ProjectsSection() {
   const rightColumnProjects = projectsData.filter((_, idx) => idx % 2 === 1);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
+      <PixelSectionHeader
+        title="Projects"
+        gif="rocket"
+        heatLevel={5}
+        
+      />
       {isTwoCol ? (
         <div className="grid grid-cols-2 gap-4 items-start">
           <div className="flex flex-col gap-4 min-w-0">

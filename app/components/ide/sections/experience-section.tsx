@@ -6,14 +6,12 @@ import { ExternalLink } from 'lucide-react';
 import { experienceData } from '@/app/data/portfolio';
 import { ActionLink } from '../button';
 import { SpotlightCard } from '../spotlight-card';
+import { PixelSectionHeader } from '../pixel-ui';
 
 export function ExperienceSection() {
   return (
     <div className="space-y-4">
-      <h2 className="text-base font-bold text-theme-accent flex items-center gap-2">
-        <span className="text-theme-accent">#</span>
-        <span>Experience</span>
-      </h2>
+      <PixelSectionHeader title="Experience" heatLevel={4} />
 
       <div className="space-y-3.5">
         {experienceData.map((item, idx) => (
@@ -50,7 +48,7 @@ export function ExperienceSection() {
                     </div>
                   </div>
 
-                  <span className="px-2.5 py-1 rounded-[4px] bg-theme-surfaceTint border border-theme-accent/45 text-[10px] font-bold uppercase tracking-wider text-theme-accentSoft self-start shrink-0">
+                  <span className="px-2.5 py-1 rounded-[2px] bg-theme-surfaceTint border border-theme-accent/45 text-[9.5px] font-pixel uppercase tracking-wider text-theme-accentSoft self-start shrink-0">
                     {item.highlightBadge}
                   </span>
                 </div>
@@ -69,7 +67,7 @@ export function ExperienceSection() {
                     {item.techStack.map((tech) => (
                       <span
                         key={tech}
-                        className="tech-pill px-2 py-0.5 rounded-[4px] border border-theme-border text-[11.5px] text-theme-textMuted"
+                        className="tech-pill px-2 py-0.5 rounded-[2px] border border-theme-border text-[11.5px] text-theme-textMuted"
                       >
                         {tech}
                       </span>

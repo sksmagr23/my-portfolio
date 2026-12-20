@@ -191,7 +191,7 @@ export function IDEWorkspace() {
               />
             </div>
             <div className="min-w-0">
-              <div className="text-sm font-bold uppercase tracking-wide text-theme-text truncate">
+              <div className="text-sm font-pixel uppercase tracking-wide text-theme-text truncate">
                 {personalInfo.name}
               </div>
               <div className="text-[11px] text-theme-accent truncate">
@@ -227,7 +227,7 @@ export function IDEWorkspace() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => selectTab(tab.id)}
-                  className={`relative shrink-0 inline-flex items-center gap-2 px-5 py-3.5 text-[13px] font-medium tracking-wide border-r border-theme-borderSubtle transition-colors whitespace-nowrap ${
+                  className={`relative shrink-0 inline-flex items-center gap-2 px-4 py-3 text-[13px] font-pixel tracking-wide border-r border-theme-borderSubtle transition-colors whitespace-nowrap ${
                     isActive
                       ? 'bg-theme-surface2 text-theme-text'
                       : 'bg-theme-surface text-theme-textDim hover:text-theme-textSecondary hover:bg-theme-surface2/60'
@@ -242,7 +242,7 @@ export function IDEWorkspace() {
                     />
                   )}
                   <span
-                    className={`text-[10px] font-bold tracking-wider ${
+                    className={`text-[9px] font-pixel tracking-wider ${
                       isActive ? 'text-theme-accent' : 'text-theme-textFaint'
                     }`}
                   >

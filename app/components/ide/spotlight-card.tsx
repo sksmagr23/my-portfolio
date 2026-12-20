@@ -58,6 +58,10 @@ export function SpotlightCard({
       }
       className={`portfolio-card ${modeClass} group/card ${className}`.trim()}
     >
+      <span aria-hidden="true" className="pixel-corner pixel-corner-tl" />
+      <span aria-hidden="true" className="pixel-corner pixel-corner-tr" />
+      <span aria-hidden="true" className="pixel-corner pixel-corner-bl" />
+      <span aria-hidden="true" className="pixel-corner pixel-corner-br" />
       <div aria-hidden="true" className="portfolio-card-spotlight" />
       <div className="relative z-10 flex flex-col flex-1 min-w-0">{children}</div>
     </Component>
@@ -111,6 +115,10 @@ export function SpotlightLinkCard({
       className={`portfolio-card portfolio-card-interactive group/card block focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-accent ${className}`.trim()}
       {...props}
     >
+      <span aria-hidden="true" className="pixel-corner pixel-corner-tl" />
+      <span aria-hidden="true" className="pixel-corner pixel-corner-tr" />
+      <span aria-hidden="true" className="pixel-corner pixel-corner-bl" />
+      <span aria-hidden="true" className="pixel-corner pixel-corner-br" />
       <div aria-hidden="true" className="portfolio-card-spotlight" />
       <div className="relative z-10">{children}</div>
     </motion.a>

@@ -14,6 +14,7 @@ import { contactContent, personalInfo } from '@/app/data/portfolio';
 import { GitHubIcon, LinkedInIcon } from '../icons';
 import { ActionButton, ActionLink } from '../button';
 import { SpotlightCard, SpotlightLinkCard } from '../spotlight-card';
+import { PixelSectionHeader } from '../pixel-ui';
 
 interface ContactSectionProps {
   onCopyEmail: () => void;
@@ -99,11 +100,8 @@ export function ContactSection({ onCopyEmail, copiedEmail }: ContactSectionProps
 
   return (
     <div className="space-y-5">
-      <div className="space-y-1">
-        <h2 className="text-base font-bold text-theme-accent flex items-center gap-2">
-          <span className="text-theme-accent">#</span>
-          <span>{contactContent.heading}</span>
-        </h2>
+      <div className="space-y-1.5">
+        <PixelSectionHeader title={contactContent.heading} gif="mail" heatLevel={4} />
         <p className="text-[14px] text-theme-textMuted">{contactContent.subtitle}</p>
       </div>
 
@@ -115,7 +113,7 @@ export function ContactSection({ onCopyEmail, copiedEmail }: ContactSectionProps
                 href={`mailto:${personalInfo.email}`}
                 className="flex items-center gap-3 min-w-0 group"
               >
-                <span className="w-10 h-10 rounded-[6px] bg-theme-surfaceTint border border-theme-accent/35 text-theme-accent flex items-center justify-center shrink-0 transition-all duration-200 group-hover/card:border-theme-accent/70">
+                <span className="w-10 h-10 rounded-[2px] bg-theme-surfaceTint border border-theme-accent/35 text-theme-accent flex items-center justify-center shrink-0 shadow-[2px_2px_0px_var(--pixel-shadow)] transition-all duration-200 group-hover/card:border-theme-accent/70">
                   <Mail className="w-5 h-5" />
                 </span>
                 <div className="min-w-0">
@@ -150,7 +148,7 @@ export function ContactSection({ onCopyEmail, copiedEmail }: ContactSectionProps
           >
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
-                <span className="w-10 h-10 rounded-[6px] bg-theme-surfaceTint border border-theme-accent/35 text-theme-accent flex items-center justify-center shrink-0 transition-all duration-200 group-hover/card:border-theme-accent group-hover/card:shadow-[0_0_12px_rgb(var(--theme-accent)/0.2)]">
+                <span className="w-10 h-10 rounded-[2px] bg-theme-surfaceTint border border-theme-accent/35 text-theme-accent flex items-center justify-center shrink-0 shadow-[2px_2px_0px_var(--pixel-shadow)] transition-all duration-200 group-hover/card:border-theme-accent group-hover/card:shadow-[0_0_12px_rgb(var(--theme-accent)/0.2)]">
                   <LinkedInIcon className="w-5 h-5" />
                 </span>
                 <div className="min-w-0">
@@ -173,7 +171,7 @@ export function ContactSection({ onCopyEmail, copiedEmail }: ContactSectionProps
           >
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
-                <span className="w-10 h-10 rounded-[6px] bg-theme-surfaceTint border border-theme-accent/35 text-theme-accent flex items-center justify-center shrink-0 transition-all duration-200 group-hover/card:border-theme-accent group-hover/card:shadow-[0_0_12px_rgb(var(--theme-accent)/0.2)]">
+                <span className="w-10 h-10 rounded-[2px] bg-theme-surfaceTint border border-theme-accent/35 text-theme-accent flex items-center justify-center shrink-0 shadow-[2px_2px_0px_var(--pixel-shadow)] transition-all duration-200 group-hover/card:border-theme-accent group-hover/card:shadow-[0_0_12px_rgb(var(--theme-accent)/0.2)]">
                   <GitHubIcon className="w-5 h-5" />
                 </span>
                 <div className="min-w-0">
@@ -205,7 +203,7 @@ export function ContactSection({ onCopyEmail, copiedEmail }: ContactSectionProps
                   value={formData.name}
                   onChange={handleChange}
                   placeholder="Your name"
-                  className="w-full px-3 py-2 rounded-[5px] bg-theme-surfaceInput border border-theme-border text-sm text-theme-text placeholder:text-theme-textFaint focus:border-theme-accent focus:ring-2 focus:ring-theme-accent/20 focus:outline-none transition-all duration-150"
+                  className="w-full px-3 py-2 rounded-[2px] bg-theme-surfaceInput border border-theme-border text-sm text-theme-text placeholder:text-theme-textFaint focus:border-theme-accent focus:ring-2 focus:ring-theme-accent/20 focus:outline-none transition-all duration-150"
                 />
                 {errors.name && <p className="mt-1 text-xs text-theme-accentSoft">{errors.name}</p>}
               </div>
@@ -224,7 +222,7 @@ export function ContactSection({ onCopyEmail, copiedEmail }: ContactSectionProps
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="you@gmail.com"
-                  className="w-full px-3 py-2 rounded-[5px] bg-theme-surfaceInput border border-theme-border text-sm text-theme-text placeholder:text-theme-textFaint focus:border-theme-accent focus:ring-2 focus:ring-theme-accent/20 focus:outline-none transition-all duration-150"
+                  className="w-full px-3 py-2 rounded-[2px] bg-theme-surfaceInput border border-theme-border text-sm text-theme-text placeholder:text-theme-textFaint focus:border-theme-accent focus:ring-2 focus:ring-theme-accent/20 focus:outline-none transition-all duration-150"
                 />
                 {errors.email && <p className="mt-1 text-xs text-theme-accentSoft">{errors.email}</p>}
               </div>
@@ -244,7 +242,7 @@ export function ContactSection({ onCopyEmail, copiedEmail }: ContactSectionProps
                 value={formData.subject}
                 onChange={handleChange}
                 placeholder="Role opportunity or collaboration"
-                className="w-full px-3 py-2 rounded-[5px] bg-theme-surfaceInput border border-theme-border text-sm text-theme-text placeholder:text-theme-textFaint focus:border-theme-accent focus:ring-2 focus:ring-theme-accent/20 focus:outline-none transition-all duration-150"
+                className="w-full px-3 py-2 rounded-[2px] bg-theme-surfaceInput border border-theme-border text-sm text-theme-text placeholder:text-theme-textFaint focus:border-theme-accent focus:ring-2 focus:ring-theme-accent/20 focus:outline-none transition-all duration-150"
               />
               {errors.subject && <p className="mt-1 text-xs text-theme-accentSoft">{errors.subject}</p>}
             </div>
@@ -263,7 +261,7 @@ export function ContactSection({ onCopyEmail, copiedEmail }: ContactSectionProps
                 value={formData.message}
                 onChange={handleChange}
                 placeholder="Share description..."
-                className="w-full px-3 py-2 rounded-[5px] bg-theme-surfaceInput border border-theme-border text-sm text-theme-text placeholder:text-theme-textFaint focus:border-theme-accent focus:ring-2 focus:ring-theme-accent/20 focus:outline-none transition-all duration-150 resize-y"
+                className="w-full px-3 py-2 rounded-[2px] bg-theme-surfaceInput border border-theme-border text-sm text-theme-text placeholder:text-theme-textFaint focus:border-theme-accent focus:ring-2 focus:ring-theme-accent/20 focus:outline-none transition-all duration-150 resize-y"
               />
               {errors.message && <p className="mt-1 text-xs text-theme-accentSoft">{errors.message}</p>}
             </div>

@@ -15,6 +15,7 @@ import {
 import { personalInfo, socialLinks, type TabId } from '@/app/data/portfolio';
 import { PlatformIcon } from './icons';
 import { ActionButton, ActionLink } from './button';
+import { PixelGif } from './pixel-ui';
 
 interface SidebarProps {
   onSelectTab: (tab: TabId) => void;
@@ -49,7 +50,7 @@ export function Sidebar({
             />
           </div>
           <div className="min-w-0 pt-0.5">
-            <h1 className="text-[17px] font-bold text-theme-text leading-tight">
+            <h1 className="text-[16px] font-pixel font-semibold text-theme-text leading-tight">
               {personalInfo.name}
             </h1>
             <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-theme-accent mt-1 leading-snug">
@@ -68,20 +69,29 @@ export function Sidebar({
         </p>
       </section>
 
-      <section className="ide-panel p-4 space-y-2.5">
-        <div className="flex items-center gap-2">
-          <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-theme-accent opacity-70" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-theme-accent" />
-          </span>
-          <span className="text-xs font-bold uppercase tracking-[0.08em] text-theme-accent">
-            {personalInfo.availability.status}
-          </span>
+      <section className="ide-panel pixel-matrix-bg p-4 space-y-2.5">
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0 space-y-1.5">
+            <div className="flex items-center gap-2">
+              <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-[1px] bg-theme-accent opacity-70" />
+                <span className="relative inline-flex rounded-[1px] h-2 w-2 bg-theme-accent" />
+              </span>
+              <span className="text-[11px] font-pixel uppercase tracking-[0.06em] text-theme-accent truncate">
+                {personalInfo.availability.status}
+              </span>
+            </div>
+
+            <div className="text-xs text-theme-textMuted">{personalInfo.availability.detail}</div>
+            {/* <PixelHeatMeter value={4} total={5} size="xs" /> */}
+          </div>
+
+          <div className="w-10 h-10 rounded-[2px] border border-theme-border bg-theme-surfaceInput overflow-hidden shrink-0 flex items-center justify-center shadow-[2px_2px_0px_var(--pixel-shadow)]">
+            <PixelGif name="server" alt="DevOps server rack animation" className="w-11 h-11 object-contain" />
+          </div>
         </div>
 
-        <div className="text-xs text-theme-textMuted">{personalInfo.availability.detail}</div>
-
-        <div className="flex items-center justify-between gap-2 text-[13px] text-theme-textSecondary">
+        <div className="flex items-center justify-between gap-2 pt-2 border-t border-theme-borderSubtle text-[13px] text-theme-textSecondary">
           <a
             href={`mailto:${personalInfo.email}`}
             className="flex items-center gap-2 hover:text-theme-accent truncate transition-colors"
@@ -92,9 +102,9 @@ export function Sidebar({
         </div>
       </section>
 
-      <section className="ide-panel p-4 space-y-3">
+      <section className="ide-panel pixel-matrix-bg p-4 space-y-3">
         <div className="flex items-center justify-between gap-2">
-          <h4 className="text-xs font-bold text-theme-accent flex items-center gap-2">
+          <h4 className="text-[11px] font-pixel text-theme-accent flex items-center gap-1.5">
             <span className="text-theme-accent">#</span>
             <span>Tech Stack</span>
           </h4>
@@ -104,9 +114,9 @@ export function Sidebar({
               onCloseMobile?.();
               onOpenSkills();
             }}
-            className="group/more inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-theme-accentSoft hover:text-theme-accent transition-colors"
+            className="group/more inline-flex items-center gap-1 text-[10px] font-pixel uppercase tracking-wider text-theme-accentSoft hover:text-theme-accent transition-colors"
           >
-            <span>View More</span>
+            <span>More</span>
             <ArrowUpRight className="w-3 h-3 transition-transform duration-200 group-hover/more:translate-x-0.5 group-hover/more:-translate-y-0.5" />
           </button>
         </div>
@@ -115,7 +125,7 @@ export function Sidebar({
           {personalInfo.sidebarCoreSkills.map((skill) => (
             <span
               key={skill}
-              className="tech-pill px-2 py-1 rounded-[4px] bg-theme-surface border border-theme-border text-[12px] text-theme-textSecondary"
+              className="tech-pill px-2 py-1 rounded-[2px] bg-theme-surface border border-theme-border text-[12px] text-theme-textSecondary"
             >
               {skill}
             </span>
@@ -123,8 +133,8 @@ export function Sidebar({
         </div>
       </section>
 
-      <section className="ide-panel p-4 space-y-3.5">
-        <h4 className="text-xs font-bold text-theme-accent flex items-center gap-2">
+      <section className="ide-panel pixel-matrix-bg p-4 space-y-3.5">
+        <h4 className="text-[11px] font-pixel text-theme-accent flex items-center gap-1.5">
           <span className="text-theme-accent">#</span>
           <span>Socials</span>
         </h4>
@@ -138,7 +148,7 @@ export function Sidebar({
               rel={item.id === 'email' ? undefined : 'noopener noreferrer'}
               title={item.name}
               aria-label={item.name}
-              className="h-9 rounded-[5px] flex items-center justify-center bg-theme-surfaceSubtle border border-theme-borderPanel text-theme-textMuted hover:border-theme-accent hover:text-theme-accent hover:-translate-y-0.5 hover:shadow-[0_4px_12px_rgb(var(--theme-accent)/0.18)] transition-all duration-200"
+              className="h-9 rounded-[2px] flex items-center justify-center bg-theme-surfaceSubtle border border-theme-borderPanel text-theme-textMuted shadow-[2px_2px_0px_var(--pixel-shadow)] hover:border-theme-accent hover:text-theme-accent hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-[3px_3px_0px_rgb(var(--theme-accent)/0.32)] transition-all duration-150"
             >
               <PlatformIcon id={item.id} className="w-4 h-4" />
             </a>

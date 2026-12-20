@@ -24,9 +24,17 @@
   --theme-workspace-bg: #11131ea4;
   --theme-panel-bg: #1c213832;
   --theme-panel-border: #283148f7;
-  --theme-panel-shadow: 0 12px 32px -8px rgba(4, 8, 22, 0.55), 0 2px 6px rgba(0, 0, 0, 0.35), 0 1px 0 0 rgba(255, 255, 255, 0.05) inset;
-  --theme-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.42), 0 8px 22px -6px rgba(5, 10, 26, 0.52), 0 1px 0 0 rgba(255, 255, 255, 0.055) inset;
-  --theme-card-shadow-hover: 0 16px 34px -8px rgba(4, 9, 24, 0.72), 0 4px 12px -2px rgba(0, 0, 0, 0.45), 0 0 24px -4px rgba(88, 180, 238, 0.16), 0 1px 0 0 rgba(124, 196, 255, 0.22) inset;
+  --theme-panel-shadow: 4px 4px 0px rgba(8, 16, 40, 0.72), 0 14px 32px -10px rgba(4, 8, 22, 0.58), 0 1px 0 0 rgba(255, 255, 255, 0.05) inset;
+  --theme-card-shadow: 3px 3px 0px rgba(15, 28, 60, 0.78), 0 8px 20px -8px rgba(5, 10, 26, 0.55), 0 1px 0 0 rgba(255, 255, 255, 0.055) inset;
+  --theme-card-shadow-hover: 4px 4px 0px rgba(56, 145, 232, 0.36), 0 16px 32px -10px rgba(4, 9, 24, 0.75), 0 0 24px -4px rgba(88, 180, 238, 0.2), 0 1px 0 0 rgba(124, 196, 255, 0.26) inset;
+
+  --pixel-lvl-0: #182033;
+  --pixel-lvl-1: #1b3d6b;
+  --pixel-lvl-2: #2563eb;
+  --pixel-lvl-3: #3b9eff;
+  --pixel-lvl-4: #7dd3fc;
+  --pixel-grid-line: rgba(88, 180, 238, 0.045);
+  --pixel-shadow: rgba(9, 18, 42, 0.85);
 
   --theme-card-bg: #12172e91;
   --theme-surface: #14161d;
@@ -79,9 +87,17 @@
   --theme-workspace-bg: #07110ba8;
   --theme-panel-bg: #0b1a1242;
   --theme-panel-border: #1c3d2af7;
-  --theme-panel-shadow: 0 12px 32px -8px rgba(2, 12, 7, 0.65), 0 0 24px rgba(57, 255, 136, 0.05), 0 1px 0 0 rgba(134, 239, 172, 0.06) inset;
-  --theme-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.48), 0 8px 22px -6px rgba(2, 12, 7, 0.62), 0 1px 0 0 rgba(134, 239, 172, 0.06) inset;
-  --theme-card-shadow-hover: 0 16px 34px -8px rgba(2, 12, 7, 0.8), 0 4px 12px -2px rgba(0, 0, 0, 0.5), 0 0 26px -4px rgba(57, 255, 136, 0.18), 0 1px 0 0 rgba(125, 255, 178, 0.24) inset;
+  --theme-panel-shadow: 4px 4px 0px rgba(4, 24, 13, 0.8), 0 14px 32px -10px rgba(2, 12, 7, 0.65), 0 0 24px rgba(57, 255, 136, 0.06), 0 1px 0 0 rgba(134, 239, 172, 0.06) inset;
+  --theme-card-shadow: 3px 3px 0px rgba(10, 44, 24, 0.85), 0 8px 20px -8px rgba(2, 12, 7, 0.62), 0 1px 0 0 rgba(134, 239, 172, 0.06) inset;
+  --theme-card-shadow-hover: 4px 4px 0px rgba(57, 255, 136, 0.34), 0 16px 32px -10px rgba(2, 12, 7, 0.82), 0 0 26px -4px rgba(57, 255, 136, 0.2), 0 1px 0 0 rgba(125, 255, 178, 0.28) inset;
+
+  --pixel-lvl-0: #101d16;
+  --pixel-lvl-1: #0e4429;
+  --pixel-lvl-2: #006d32;
+  --pixel-lvl-3: #26a641;
+  --pixel-lvl-4: #39ff88;
+  --pixel-grid-line: rgba(57, 255, 136, 0.042);
+  --pixel-shadow: rgba(4, 22, 11, 0.9);
 
   --theme-card-bg: #0a17109c;
   --theme-surface: #0a120d;
@@ -159,12 +175,15 @@
   position: relative;
   isolation: isolate;
   background-color: var(--theme-workspace-bg);
-  background-image: url('/bgblue.png');
-  background-size: cover;
+  background-image:
+    linear-gradient(var(--pixel-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--pixel-grid-line) 1px, transparent 1px),
+    url('/bgblue.png');
+  background-size: 20px 20px, 20px 20px, cover;
   background-position: center;
-  background-repeat: no-repeat;
+  background-repeat: repeat, repeat, no-repeat;
   background-attachment: fixed;
-  background-blend-mode: multiply;
+  background-blend-mode: normal, normal, multiply;
 }
 
 [data-theme='green'] .bg-workspace-blue {
@@ -196,9 +215,9 @@
   background-image:
     radial-gradient(circle at 12% 10%, rgba(57, 255, 136, 0.1), transparent 40%),
     radial-gradient(circle at 88% 90%, rgba(57, 255, 136, 0.08), transparent 42%),
-    linear-gradient(rgba(57, 255, 136, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(57, 255, 136, 0.025) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+    linear-gradient(rgba(57, 255, 136, 0.042) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(57, 255, 136, 0.042) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 20px 20px, 20px 20px;
 }
 
 .ide-panel {
@@ -206,22 +225,73 @@
   border: 1px solid var(--theme-panel-border);
   box-shadow: var(--theme-panel-shadow);
   backdrop-filter: blur(20px);
-  border-radius: 6px;
+  border-radius: 3px;
   transition: background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.pixel-matrix-bg {
+  background-image:
+    linear-gradient(var(--pixel-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--pixel-grid-line) 1px, transparent 1px);
+  background-size: 16px 16px;
 }
 
 .portfolio-card {
   position: relative;
+  border-radius: 3px;
   background-color: var(--theme-card-bg);
+  background-image:
+    linear-gradient(var(--pixel-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--pixel-grid-line) 1px, transparent 1px);
+  background-size: 16px 16px;
   border: 1px solid var(--theme-border);
   box-shadow: var(--theme-card-shadow);
   backdrop-filter: blur(12px);
   overflow: hidden;
   transition:
-    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 240ms ease,
-    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 240ms ease;
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms ease;
+}
+
+.pixel-corner {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  pointer-events: none;
+  z-index: 3;
+  border-color: rgb(var(--theme-accent) / 0.35);
+  transition: border-color 200ms ease, width 200ms ease, height 200ms ease;
+}
+.pixel-corner-tl {
+  top: 0;
+  left: 0;
+  border-top: 2px solid;
+  border-left: 2px solid;
+}
+.pixel-corner-tr {
+  top: 0;
+  right: 0;
+  border-top: 2px solid;
+  border-right: 2px solid;
+}
+.pixel-corner-bl {
+  bottom: 0;
+  left: 0;
+  border-bottom: 2px solid;
+  border-left: 2px solid;
+}
+.pixel-corner-br {
+  bottom: 0;
+  right: 0;
+  border-bottom: 2px solid;
+  border-right: 2px solid;
 }
 
 /* Top specular glass hairline */
@@ -297,9 +367,15 @@
   }
 
   .portfolio-card-interactive:hover {
-    transform: translateY(-3px);
-    border-color: rgb(var(--theme-accent) / 0.36);
+    transform: translate(-1px, -2px);
+    border-color: rgb(var(--theme-accent) / 0.55);
     box-shadow: var(--theme-card-shadow-hover);
+  }
+
+  .portfolio-card:hover .pixel-corner {
+    border-color: rgb(var(--theme-accent) / 0.9);
+    width: 10px;
+    height: 10px;
   }
 
   .portfolio-card-static:hover {
@@ -308,10 +384,11 @@
   }
 
   .tech-pill:hover {
-    transform: translateY(-1px);
-    border-color: rgb(var(--theme-accent) / 0.48);
+    transform: translate(-1px, -1px);
+    border-color: rgb(var(--theme-accent) / 0.65);
     color: var(--theme-text);
     background-color: var(--theme-surface-tint);
+    box-shadow: 2px 2px 0px rgb(var(--theme-accent) / 0.35);
   }
 }
 

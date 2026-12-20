@@ -10,6 +10,7 @@ module.exports = {
       fontFamily: {
         sans: ['var(--app-font-sans)', "'Space Grotesk'", "'Inter'", 'sans-serif'],
         mono: ['var(--app-font-sans)', "'Space Grotesk'", "'Inter'", 'sans-serif'],
+        pixel: ['var(--font-pixel)', "'Silkscreen'", 'monospace'],
       },
       colors: {
         ide: {
