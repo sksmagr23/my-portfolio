@@ -95,9 +95,9 @@ export const personalInfo = {
     'Final-year student at IIT (BHU) Varanasi building scalable backend systems, full-stack web applications, and agentic AI workflows. Passionate about distributed systems, open source, and shipping reliable software.',
   availability: {
     status: 'Open to Work',
-    detail: 'SDE · Backend · Agentic AI · FDE',
+    detail: 'Backend · AI · FDE · DevOps',
   },
-  avatar: '/profile.jpg',
+  avatar: '/avatar.jpg',
   resumeUrl: '/Saksham_Agrawal_Resume.pdf',
   terminalUrl: 'https://sksm-terminal.vercel.app',
   email: 'sakshamag34@gmail.com',
@@ -258,7 +258,7 @@ export const projectsData: ProjectItem[] = [
     githubUrl: 'https://github.com/sksmagr23/CodeMentor-AI',
     liveUrl: null,
     demoVideoUrl: null,
-    image: null
+    image: '/projects/codementor.png'
   },
   {
     id: 'url-shortener',
