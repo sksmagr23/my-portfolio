@@ -180,7 +180,7 @@ export function IDEWorkspace() {
             >
               <PanelLeft className="w-4 h-4" />
             </ActionButton>
-            <div className="relative w-9 h-9 overflow-hidden border border-theme-accent bg-[#DCE4F0] shrink-0">
+            <div className="relative w-9 h-9 overflow-hidden border border-theme-accent bg-[#DCE4F0] shrink-0 rounded-full">
               <Image
                 src={personalInfo.avatar}
                 alt={personalInfo.name}
